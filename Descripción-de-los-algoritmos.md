@@ -31,3 +31,19 @@ Las peticiones de datos y su procesamiento de memoria se realizan en otra clase 
         return assign_value;
     }
 
+Cada línea procesada envía los datos de salida y la actualización del estado de la memoria por medio de una clase gestora de Json. Estos datos se apilan en un único envío por parte del servidor al cliente, con el fin de que los cambios sean vistos en pantalla.
+
+    void JsonManager::addDatatoJson(int _counter, string ramDir, string ramValue, string ramTag, string ramRef,
+                                      string logText) {
+    
+        counter+= _counter;
+        list["ramDir"]+= ramDir;
+        list["ramValue"] += ramValue;
+        list["ramTag"] += ramTag;
+        list["ramRef"] += ramRef;
+       // list["stdOutText"] += stdoutText;
+        list["logText"] += logText;
+    
+        std::cout<<"Se añade una tanda   " <<ramDir<<std::endl;
+    
+    }
