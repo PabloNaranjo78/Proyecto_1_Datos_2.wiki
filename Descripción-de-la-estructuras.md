@@ -15,7 +15,7 @@ template <class T>
         bool ref;
     };
 
-
+(Clase Nodo)
 
     void add(string id, T data, bool ref) {
         cout << "Agregando data" << endl;
@@ -43,3 +43,6 @@ template <class T>
         newNode->ref = ref;
         newNode->identifier = id;
     }
+
+(Operacion de agregacion personalizada)
+
