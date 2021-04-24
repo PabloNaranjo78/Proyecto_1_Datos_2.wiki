@@ -47,3 +47,8 @@ Cada línea procesada envía los datos de salida y la actualización del estado 
         std::cout<<"Se añade una tanda   " <<ramDir<<std::endl;
     
     }
+
+
+Por último, para ejemplificar todo lo expuesto en esta sección de algoritmos, se muestra el diagrama de clases donde se puede ver de forma más clara la relación estática por parte de las clases del programa y como estas acceden a sus recursos mutuamente.
+
+
