@@ -1,5 +1,7 @@
 ## La base de todo, la lista enlazada simple
 
+Como una breve descripción de la estructura de datos de la lista enlazada simple, esta estructura presenta múltiples nodo vinculados entre sí por medio de referencias de memoria hacia el nodo siguiente, para este caso. Dichos nodos almacenan valores y se accede a los mismos por medio de la lista.
+
 Con el fin de facilitar el manejo de datos y la amplia cantidad de atributos que debe poseer cada variable, se decidió manejar por medio de una lista enlazada simple genérica, cuyo nodo puede almacenar cualquier tipo de dato o de referencia. Esto facilita muchísimo la disposición de la memoria de forma ordenada y bastante simplificada por el hecho de trabajar sobre listas de genéricos. Además, al utilizar lista completamente personalizadas, se mejora bastante los procesos como la agregación de datos, direcciones de memoria, indicadores de referencia, niveles del código desde los que se accede, entre otros.
 
     template <class T>
@@ -46,3 +48,29 @@ Con el fin de facilitar el manejo de datos y la amplia cantidad de atributos que
 
 (Operacion de agregacion personalizada)
 
+## Unificando el acceso a la lista
+
+En este proyecta se busca realizar un mapeo de memoria (consultar sección de algoritmos) bastante subdivido internamente pero con una interfaz simplificada. La forma en que se unifican las listas que contienen cada tipo permitido se puede observar en la clase "MemoryLayout", en la que se unen los 5 tipos de listas, contenidas en cada gestor de memoria, en otra lista enlazada que representa el total de la memoria. Esta estructura lleva referencias a los niveles o capas de memoria generadas por la declaración de scopes en el código. De esta forma, la clase MemoryLayout, con referencia al nivel en el que se quiere operar, envía los datos al gestor de memoria específico para que este seleccione la lista apropiada, según el tipo de dato, y que en esta se genere la salida esperada.
+
+    MemoryManager * MemoryLayout::addLevel() {
+        this->lvl ++;
+        MemoryManager * tmp = this->head;
+        MemoryManager * to_return = NULL;
+        if (tmp == NULL){
+            tmp = new MemoryManager(this->lvl);
+            this->head = tmp;
+            this->head->lvl = this->lvl;
+            to_return = tmp;
+        }else{
+            while (tmp->next != NULL){
+                tmp = tmp->next;
+            }
+            tmp->next = new MemoryManager(this->lvl);
+            tmp->next->lvl = this->lvl;
+            to_return = tmp->next;
+        }
+        cout << "Level added lvl: " << this->lvl << endl;
+        return to_return;
+    }
+
+(Agregación de un nivel/capa de memoria)
