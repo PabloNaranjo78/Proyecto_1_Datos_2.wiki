@@ -77,5 +77,4 @@ En este proyecta se busca realizar un mapeo de memoria (consultar sección de al
 (Agregación de un nivel/capa de memoria)
 
 ![](https://github.com/PabloNaranjo78/Proyecto_1_Datos_2/blob/master/Images/ImagenMemoriaListas.png)
-
 ![](https://github.com/PabloNaranjo78/Proyecto_1_Datos_2/blob/master/Images/ImagenMapaMemoria.png)
