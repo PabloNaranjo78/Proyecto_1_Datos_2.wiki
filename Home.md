@@ -15,3 +15,5 @@ Además, C! presenta la gran ventaja de poder visualizar la RAM en vivo, por med
 
 Por último C! soporta scopes que fragmentan la memoria en posibles accesos a niveles superiores de código, por medio de la sintaxis de llaves que caracteriza a C/C++.
 
+![](https://github.com/PabloNaranjo78/Proyecto_1_Datos_2/blob/master/Images/Ico.png)
+
