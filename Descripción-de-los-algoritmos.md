@@ -51,4 +51,4 @@ Cada línea procesada envía los datos de salida y la actualización del estado 
 
 Por último, para ejemplificar todo lo expuesto en esta sección de algoritmos, se muestra el diagrama de clases donde se puede ver de forma más clara la relación estática por parte de las clases del programa y como estas acceden a sus recursos mutuamente.
 
-
+![](https://github.com/PabloNaranjo78/Proyecto_1_Datos_2/blob/master/Images/Diagrama%20de%20Clases%20Proyecto%201%20Datos%202%20(3).png)
