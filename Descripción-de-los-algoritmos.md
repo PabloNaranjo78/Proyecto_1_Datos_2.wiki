@@ -48,6 +48,88 @@ Cada línea procesada envía los datos de salida y la actualización del estado 
     
     }
 
+## Servidor y Cliente 
+
+El Servidor se encarga del manejo del intérprete, por lo que este debe manejar las entradas y salidas de este, pero también poder manejar las entradas y salidas por medio de los sockets hacia el Cliente, para ello, también se apoya del JsonManager para llevar en orden la información analizada. Este se resume en el siguiente método:
+
+void Server::startServer() {
+        server_sockaddr.sin_family = AF_INET;
+        server_sockaddr.sin_port = htons(port);
+    
+        server_sockaddr.sin_addr.s_addr = htonl(INADDR_ANY);
+    
+        if (bind(server,(struct sockaddr*)&server_sockaddr, sizeof(server_sockaddr))==-1){
+            cout<<"Error conectando"<<endl;
+            return;
+        }
+        if (listen(server,queue)==-1){
+            cout<<"Error escuchando cliente"<<endl;
+            return;
+        }
+    
+        struct  sockaddr_in client_addr;
+        socklen_t socklen = sizeof(client_addr);
+    
+        conection = accept(server, (struct sockaddr *) &client_addr, &socklen);
+        if (conection < 0) {
+            cout << "Error de conexión" << endl;
+            return;
+        }
+    
+        while(true) {
+            recv(conection, inData, sizeof(inData), 0);
+            if (inData == "$$") break;
+            inter = new Interpreter(inData);
+    
+            int counter = 0;
+            string inDataString = inData;
+    
+            for (int i = 0; i < inDataString.length();i++){
+                if (inDataString[i]=='\n'){
+                    counter++;
+                }
+                else if (inDataString[i]=='{'){
+                    counter--;
+                }
+            }
+    
+            for (int i= 0; i<counter;i++){
+                outData = inter->interpretLine();
+            }
+    
+            char outChar[1024];
+            strcpy(outChar,outData.c_str());
+            send(conection, outChar, sizeof (outChar), 0);
+    
+        }
+        close(conection);
+        close(server);
+    }
+En este hay un ciclo While que queda a la espera de un nuevo mensaje por parte del Cliente, una vez hay información entrante la envía al intérprete, el cual luego crea su respuesta en forma de un json que se obtiene como string. Esta es luego transformada a un char para poder ser enviada por sockets.
+Por el otro lado, está el cliente:
+
+    Client::Client() {
+    
+        memset(&server_addr,0,sizeof(server_addr));
+        server_addr.sin_family = AF_INET;
+        server_addr.sin_port = htons(port);
+        server_addr.sin_addr.s_addr = inet_addr(ip.c_str());
+    
+        if (connect(client,(struct sockaddr*)&server_addr, sizeof(server_addr))<0){
+            cout<<"Error de conexión"<<endl;
+        }
+    }
+
+Este queda abierto cuando se crea la instancia del Cliente, por lo que, solo solo queda utilizar el método sendData(string), para enviar la información, este mismo, devuelve del resultado del servidor en forma de string.
+    
+    string Client::sendData(string _outData) {
+        strncpy(outData,_outData.c_str(),1024);
+        send(client,outData, strlen(outData),0);
+        recv(client, inData, sizeof(inData), 0);
+        cout<<inData<<endl;
+    
+        return inData;
+    }
 
 Por último, para ejemplificar todo lo expuesto en esta sección de algoritmos, se muestra el diagrama de clases donde se puede ver de forma más clara la relación estática por parte de las clases del programa y como estas acceden a sus recursos mutuamente.
 
