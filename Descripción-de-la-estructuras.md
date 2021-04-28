@@ -78,3 +78,52 @@ En este proyecta se busca realizar un mapeo de memoria (consultar sección de al
 
 ![](https://github.com/PabloNaranjo78/Proyecto_1_Datos_2/blob/master/Images/ImagenMemoriaListas.png)
 ![](https://github.com/PabloNaranjo78/Proyecto_1_Datos_2/blob/master/Images/ImagenMapaMemoria.png)
+
+## Manejo de información por medio de Json
+
+Al momento de enviar información por medio de los sockets, se emplea la estructura de un json, esto facilita la obteción de la información de forma específica cuando el IDE requiere leer una parte u otra, esto porque el resultado del análisis del código por parte del Intérprete(Servidor) se obtienen diferentes parámetros, como la cantidad de líneas leídas, la dirección de memoria en la que se guardó, el valor que guarda esta dirección, la etiqueta asignada, el conteo de referencias y las salidas a consola estándar. 
+La estructura que sigue el json es la siguiente:
+
+
+    JsonManager::JsonManager() {
+    
+        list["lineCounter"];
+        list["ramDir"]={};
+        list["ramValue"] = {};
+        list["ramTag"] = {};
+        list["ramRef"] = {};
+        list["stdOutText"] = {};
+        list["logText"] = {};
+    }
+
+De esta forma, se crea un json con esa estructura y luego se van concatenando los demás resultados de las otras líneas que se van leyendo mediante el siguiente método:
+
+    void JsonManager::addDatatoJson(int _counter, string ramDir, string ramValue, string ramTag, string ramRef,
+                                      string logText, string stdoutText) {
+    
+        counter+= _counter;
+        list["ramDir"]+= ramDir;
+        list["ramValue"] += ramValue;
+        list["ramTag"] += ramTag;
+        list["ramRef"] += ramRef;
+        list["stdOutText"] += stdoutText;
+        list["logText"] += logText;
+    }
+
+Así luego el IDE(Cliente) va leyendo las líneas con sus respectivos resultados, un ejemplo de ello, es cuando se da al botón "Run", que lee todas las líneas y muestra todos los resultados, este lee el json de la siguiente forma:
+
+    void CodeEditor::jsonInterpreter(string inData) {
+    
+        json inDataJson = json::parse(inData);
+        int counter= inDataJson["lineCounter"];
+        for (int i = 0; i < counter;i++){
+            setRamText(inDataJson["ramDir"][i],inDataJson["ramValue"][i],inDataJson["ramTag"][i],inDataJson["ramRef"][i]);
+            setLogText(inDataJson["logText"][i]);
+            setSTDOutText(inDataJson["stdOutText"][i]);
+    
+        }
+    
+    }
+Este ya recibe un string desde el resultado del envío del Cliente(IDE), por lo que realiza un parseo del dato en forma de string a un json, entonces, luego obtiene el dato de cuantas líneas se leyeron y mediante un ciclo for va agregando todos los resultados de las líneas, de esta misma manera funcionaría el botón de Debug, solo que en vez de correr todas las líneas, va consultando y analizando de forma individual.
+
+
